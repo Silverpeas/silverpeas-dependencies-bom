@@ -67,11 +67,30 @@
       match the version embedded with the version of Wildfly used by Silverpeas.
     -->
     <dependencies>
-      <!-- Jakarta EE 10 dependencies. Provided by Wildfly -->
+      <!-- Jakarta EE 11 dependencies. Provided by Wildfly -->
       <dependency>
         <groupId>jakarta.platform</groupId>
         <artifactId>jakarta.jakartaee-api</artifactId>
-        <version>10.0.0</version>
+        <version>11.0.0</version>
+        <scope>provided</scope>
+      </dependency>
+      <!-- Since Jakarta EE 11, jakarta.jakartaee-api is no more an uber jar carrying all the API
+           classes but an aggregator depending on each Jakarta API. A module declaring one of these
+           APIs on its own overrides then the version brought by jakarta.jakartaee-api: their
+           version is managed here so that they are all aligned on the Jakarta EE platform. -->
+      <dependency>
+        <groupId>jakarta.platform</groupId>
+        <artifactId>jakarta.jakartaee-bom</artifactId>
+        <version>11.0.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- Jakarta SOAP with Attachments was removed from the Jakarta EE 11 platform. Provided by
+           Wildfly -->
+      <dependency>
+        <groupId>jakarta.xml.soap</groupId>
+        <artifactId>jakarta.xml.soap-api</artifactId>
+        <version>3.0.2</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
@@ -118,7 +137,7 @@
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>${jackson-version}</version>
+        <version>${jackson-annotations.version}</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
@@ -680,7 +699,7 @@
             <artifactId>jackson-databind</artifactId>
           </exclusion>
           <!-- legacy Bouncy Castle jdk15on 1.70: duplicates the org.bouncycastle.* packages
-               already provided by the bc*-jdk18on 1.84 artifacts (split-package on the classpath) -->
+               already provided by the bc*-jdk18on 1.86 artifacts (split-package on the classpath) -->
           <exclusion>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcpkix-jdk15on</artifactId>
@@ -1052,7 +1071,7 @@
       <dependency>
         <groupId>org.glassfish.jaxb</groupId>
         <artifactId>jaxb-runtime</artifactId>
-        <version>4.0.6</version>
+        <version>4.0.8</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
@@ -1148,13 +1167,13 @@
       <dependency>
         <groupId>org.apache.cxf</groupId>
         <artifactId>cxf-rt-frontend-jaxws</artifactId>
-        <version>4.0.9</version>
+        <version>${cxf.version}</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
         <groupId>org.apache.cxf</groupId>
         <artifactId>cxf-rt-transports-http</artifactId>
-        <version>4.0.9</version>
+        <version>${cxf.version}</version>
         <scope>provided</scope>
       </dependency>
 
@@ -1319,12 +1338,15 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <owasp.version>1.6.0</owasp.version>
     <!-- WARNING: the following dependencies version must be equal to the one provided by Wildfly -->
-    <slf4j.version>2.0.18</slf4j.version>
-    <log4j.version>2.26.1</log4j.version>
-    <resteasy.version>6.2.15.Final</resteasy.version>
-    <hibernate.version>6.6.40.Final</hibernate.version>
-    <jackson-version>2.18.4</jackson-version>
-    <bouncycastle.version>1.84</bouncycastle.version>
+    <slf4j.version>2.0.20</slf4j.version>
+    <log4j.version>2.25.5</log4j.version>
+    <resteasy.version>7.0.5.Final</resteasy.version>
+    <hibernate.version>7.4.13.Final</hibernate.version>
+    <jackson-version>2.21.7</jackson-version>
+    <!-- since 2.20, jackson-annotations is versioned without any patch number -->
+    <jackson-annotations.version>2.21</jackson-annotations.version>
+    <cxf.version>4.1.9</cxf.version>
+    <bouncycastle.version>1.86</bouncycastle.version>
     <!-- Lucene is bundled (compile scope) and 10.x requires Java 21. It deliberately drifts
          from the 9.11.1 Wildfly ships for Hibernate Search: that module is not exposed to our
          deployment, which declares neither a jboss-deployment-structure.xml nor any use of
