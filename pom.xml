@@ -979,7 +979,7 @@
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
-        <version>3.20.0</version>
+        <version>3.22.0</version>
       </dependency>
       <dependency>
         <groupId>org.apache.commons</groupId>
@@ -1317,7 +1317,7 @@
     <next.release>2.0</next.release>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <owasp.version>1.4.0</owasp.version>
+    <owasp.version>1.6.0</owasp.version>
     <!-- WARNING: the following dependencies version must be equal to the one provided by Wildfly -->
     <slf4j.version>2.0.18</slf4j.version>
     <log4j.version>2.26.1</log4j.version>
